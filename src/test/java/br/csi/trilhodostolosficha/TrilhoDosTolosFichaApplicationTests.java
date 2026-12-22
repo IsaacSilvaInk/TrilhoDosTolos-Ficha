@@ -1,4 +1,4 @@
-package com.example.trilhodostolosficha;
+package br.csi.trilhodostolosficha;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-package com.example.trilhodostolosficha;
+package br.csi.trilhodostolosficha;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

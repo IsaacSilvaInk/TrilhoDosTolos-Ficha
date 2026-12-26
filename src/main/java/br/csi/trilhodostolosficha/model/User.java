@@ -1,4 +1,4 @@
-package model;
+package br.csi.trilhodostolosficha.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -6,10 +6,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -23,7 +20,7 @@ public class User {
 
     @NotBlank
     @Size(max = 100)
-    @Column(unique = true)
+    @Column(name = "name", unique = true)
     @Schema(description = "Nome do usuário", example = "O Tolo", requiredMode = Schema.RequiredMode.REQUIRED)
     private String nome;
 
@@ -36,6 +33,7 @@ public class User {
     @NotBlank
     @Size(min = 6)
     @JsonIgnore
+    @Column(name = "password", nullable = false)
     @Schema(description = "Senha da conta de usuário", example = "thefool123", requiredMode = Schema.RequiredMode.REQUIRED)
     private String senha;
 
@@ -94,6 +92,14 @@ public class User {
         this.nome = nome;
     }
 
+    public String getName() {
+        return nome;
+    }
+
+    public void setName(String name) {
+        this.nome = name;
+    }
+
     public String getEmail() {
         return email;
     }
@@ -108,6 +114,14 @@ public class User {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getPassword() {
+        return senha;
+    }
+
+    public void setPassword(String password) {
+        this.senha = password;
     }
 
     public String getRole() {
@@ -141,4 +155,5 @@ public class User {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
 }
